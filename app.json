@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "health",
-    "slug": "health",
+    "name": "Pista",
+    "slug": "pista",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,7 +19,51 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "output": "server"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#C9B8F5",
+          "image": "./assets/icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Pista looks at your food through the camera to estimate calories and macros.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pick a food photo for Pista to look at.",
+          "microphonePermission": "Pista listens only while you are talking to it."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Pista uses where you are to find good food within walking distance.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Pista listens only while you are talking to it.",
+          "speechRecognitionPermission": "Pista turns your speech into words so it can answer you."
+        }
+      ]
+    ],
+    "scheme": "pista"
   }
 }
