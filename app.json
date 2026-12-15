@@ -7,7 +7,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Pista turns your speech into words so it can answer you.",
+        "NSMicrophoneUsageDescription": "Pista listens only while you are talking to it."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -16,14 +20,20 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.artriskers.pista"
     },
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "server"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "origin": "https://pista-food.expo.app"
+        }
+      ],
       "expo-font",
       [
         "expo-splash-screen",
@@ -64,6 +74,17 @@
         }
       ]
     ],
-    "scheme": "pista"
+    "scheme": "pista",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "e972b648-bb3e-49ab-a2ac-0b2569f32407"
+      }
+    },
+    "owner": "artriskers"
   }
 }
