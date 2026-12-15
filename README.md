@@ -4,13 +4,20 @@ Other apps track what you eat. Pista understands why.
 
 A paper-cutout chameleon that sees your food, asks how you are, and learns what your cravings are really about, so it can turn up before the hard moment.
 
-## Run it on your phone
+## Try it
 
-1. Copy `.env.example` to `.env` and paste a free Gemini API key from https://aistudio.google.com/api-keys. Without one, only the sample plate works.
+- **Website:** https://pista-food.expo.app (works on any phone browser; allow location and camera)
+- **Android app:** download the APK from this repository's [Releases](../../releases/latest) and open it on your phone. Android asks you to allow installing apps from your browser the first time.
+
+## Run it yourself
+
+1. Copy `.env.example` to `.env` and paste a free Gemini API key from https://aistudio.google.com/api-keys. Without one, only the sample plate works. A Google Maps key (the free Maps Demo Key works) adds Google places and the live map to Eat out.
 2. `npx expo start`
 3. Install **Expo Go**, join the same Wi-Fi as this computer, and scan the QR code.
 
-If the Wi-Fi blocks phone-to-computer traffic, use `npx expo start --tunnel`.
+If the Wi-Fi blocks phone-to-computer traffic, use `npx expo start --tunnel` (needs `npx expo login`). Phone browsers only share location and the camera on an `https` link.
+
+To publish: `npx expo export --platform web` then `npx eas-cli@latest deploy --prod --environment production` for the website and server, and `npx eas-cli@latest build -p android --profile preview` for the Android APK. The keys live in the Expo project as sensitive environment variables.
 
 ## Where things are
 
