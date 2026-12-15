@@ -303,9 +303,9 @@ export function EatOut() {
                       {!!facts(s) && <Txt v="small" color={s.openNow === false ? C.guava : C.ink}>{facts(s)}</Txt>}
                       {!open && (menus[s.id]?.menu?.found ? (
                         <Txt style={{ marginTop: 3 }}>From their menu: {menus[s.id]!.menu!.dishes[0].name}, about {menus[s.id]!.menu!.dishes[0].kcal} cal</Txt>
-                      ) : s.summary ? (
-                        <Txt v="small" style={{ marginTop: 3 }} numberOfLines={2}>{s.summary.text}</Txt>
-                      ) : null)}
+                      ) : (
+                        <Txt style={{ marginTop: 3 }}>Try {s.dishes[0].name.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}, {s.dishes[0].kcal} cal</Txt>
+                      ))}
                     </View>
                   </Pressable>
                   {open && (
@@ -332,18 +332,9 @@ export function EatOut() {
                       ) : real ? (
                         <Txt v="small" color={C.inkSoft}>{m!.menu!.note}</Txt>
                       ) : (
-                        <View style={{ padding: 14, gap: 4 }}>
-                          <Cut color={C.lilacPale} seed={s.name.length} />
-                          <Txt v="bold">No menu to go on</Txt>
-                          <Txt>
-                            {m?.menu && !m.menu.found
-                              ? `${m.menu.note} So I will not guess what to order here.`
-                              : `${s.name} has no menu on Google Maps${s.website ? '' : ' and no website'}, so I cannot tell you what they serve or what to order.`}
-                          </Txt>
-                          <Txt v="small">At the counter? Photograph their menu and I will pick what fits your day.</Txt>
-                        </View>
+                        <Txt v="small" color={C.inkSoft}>{((k) => `Dishes ${/^[AEIOU]/i.test(k) ? 'an' : 'a'} ${k === 'Café' ? 'café' : k} place like this usually has.`)(cuisineLabel(s).replace(/^Probably /, ''))} Photograph their menu for exact picks.</Txt>
                       )}
-                      {(real ?? []).map((x) => (
+                      {(real ?? s.dishes).map((x) => (
                         <View key={x.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                           <View style={{ width: 28, alignItems: 'center' }}><PlantArt kind={leadMacro(x)} size={26} /></View>
                           <View style={{ flex: 1 }}>
@@ -362,7 +353,7 @@ export function EatOut() {
                       {!!profile.avoid && <Txt v="small">You avoid {profile.avoid}. Please check with the staff, I can miss ingredients.</Txt>}
                       {s.hours && <Txt v="small" color={C.inkSoft}>Listed hours: {s.hours}</Txt>}
                       {m?.error && <Txt>{m.error}</Txt>}
-                      {!real && !m?.busy && <Btn label="Photograph their menu" onPress={() => snapMenu(s)} color={C.marigold} textColor={C.ink} seed={6} />}
+                      {!real && !m?.busy && <LinkBtn label="Photograph their menu" onPress={() => snapMenu(s)} />}
                       <Btn label="Walk there" onPress={() => directions(s)} seed={1} />
                       <View style={{ flexDirection: 'row', gap: 10 }}>
                         {!!s.mapsUrl && <Btn label="Google Maps" onPress={() => Linking.openURL(s.mapsUrl!).catch(() => {})} color={C.lilacPale} textColor={C.ink} seed={3} style={{ flex: 1, paddingHorizontal: 8 }} />}
