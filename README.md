@@ -1,4 +1,6 @@
-# Pista
+<p align="center"><img src="docs/logo.png" width="128" alt="Pista logo: a green chameleon on a pistachio"></p>
+
+<h1 align="center">Pista</h1>
 
 **Other apps track what you eat. Pista understands why.**
 
